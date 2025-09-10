@@ -1,9 +1,9 @@
-swagger: '2.0'
+swagger: "2.0"
 info:
   title: Bank Argent API documentation
   description: Contains all available API endpoints in this codebase
-  version: '1.0.0'
-  termsOfService: 'http://swagger.io/terms/'
+  version: "1.0.0"
+  termsOfService: "http://swagger.io/terms/"
 host: localhost:3001
 basePath: /api/v1
 schemes:
@@ -21,17 +21,17 @@ paths:
           description: Login Payload
           required: true
           schema:
-            $ref: '#/definitions/Login'
+            $ref: "#/definitions/Login"
       produces:
         - application/json
       responses:
-        '200':
+        "200":
           description: Login Successfully
           schema:
-            $ref: '#/definitions/LoginResponse'
-        '400':
+            $ref: "#/definitions/LoginResponse"
+        "400":
           description: Invalid Fields
-        '500':
+        "500":
           description: Internal Server Error
   /user/signup:
     post:
@@ -45,17 +45,17 @@ paths:
           description: Signup Payload
           required: true
           schema:
-            $ref: '#/definitions/User'
+            $ref: "#/definitions/User"
       produces:
         - application/json
       responses:
-        '200':
+        "200":
           description: Signup Successfully
           schema:
-            $ref: '#/definitions/ApiResponse'
-        '400':
+            $ref: "#/definitions/ApiResponse"
+        "400":
           description: Invalid Fields
-        '500':
+        "500":
           description: Internal Server Error
   /user/profile:
     get:
@@ -66,15 +66,15 @@ paths:
       summary: User Profile API
       description: API for fetching a user profile
       #produces:
-       # - application/json
+      # - application/json
       responses:
-        '200':
+        "200":
           description: User profile retrieved successully
           schema:
-            $ref: '#/definitions/ApiResponse'
-        '400':
+            $ref: "#/definitions/ApiResponse"
+        "400":
           description: Invalid Fields
-        '500':
+        "500":
           description: Internal Server Error
     put:
       security:
@@ -89,17 +89,100 @@ paths:
           description: Update user profile attributes
           required: true
           schema:
-            $ref: '#/definitions/UserProfile'
+            $ref: "#/definitions/UserProfile"
       produces:
         - application/json
       responses:
-        '200':
+        "200":
           description: User profile retrieved successully
           schema:
-            $ref: '#/definitions/ApiResponse'
-        '400':
+            $ref: "#/definitions/ApiResponse"
+        "400":
           description: Invalid Fields
-        '500':
+        "500":
+          description: Internal Server Error
+
+
+  /user/account:
+    get:
+      security:
+        - Bearer: []
+      tags:
+        - User Module
+      summary: Get all user accounts
+      description: Returns a list of user accounts for the authenticated user
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: Accounts retrieved successfully
+          schema:
+            type: array
+            items:
+              $ref: "#/definitions/Account"
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+
+  /user/account/transaction:
+    get:
+      security:
+        - Bearer: []
+      tags:
+        - Account Module
+      summary: Get all transactions for a user account
+      description: Returns a list of transactions for the authenticated user's account
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: Transactions retrieved successfully
+          schema:
+            type: array
+            items:
+              $ref: "#/definitions/Transaction"
+        "401":
+          description: Unauthorized
+        "500":
+          description: Internal Server Error
+
+    patch:
+      security:
+        - Bearer: []
+      tags:
+        - Account Module
+      summary: Edit transaction type and category
+      description: Allows editing the type and category of a transaction
+      parameters:
+        - in: body
+          name: body
+          description: Transaction fields to update
+          required: true
+          schema:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Transaction ID
+              type:
+                type: string
+                description: Transaction type
+              category:
+                type: string
+                description: Transaction category
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: Transaction updated successfully
+          schema:
+            $ref: "#/definitions/Transaction"
+        "400":
+          description: Invalid Fields
+        "401":
+          description: Unauthorized
+        "500":
           description: Internal Server Error
 securityDefinitions:
   Bearer:
@@ -156,3 +239,50 @@ definitions:
     properties:
       userName:
         type: string
+
+  Account:
+    type: object
+    properties:
+      id:
+        type: string
+        description: Account ID
+      title:
+        type: string
+        description: Account title
+      amount:
+        type: number
+        description: Account amount
+      description:
+        type: string
+        description: Account description
+  Transaction:
+    type: object
+    properties:
+      id:
+        type: string
+        description: Transaction ID
+      date:
+        type: string
+        format: date
+        description: Transaction date
+      amount:
+        type: number
+        description: Transaction amount
+      description:
+        type: string
+        description: Transaction description
+      balance:
+        type: number
+        description: Account balance after transaction
+      edit:
+        type: object
+        properties:
+          type:
+            type: string
+            description: Transaction type
+          category:
+            type: string
+            description: Transaction category
+          note:
+            type: string
+            description: Transaction note

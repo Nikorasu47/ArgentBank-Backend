@@ -8,13 +8,13 @@ router.post('/signup', userController.createUser)
 router.post('/login', userController.loginUser)
 
 router.get(
-  '/profile',
+  '/Profile',
   tokenValidation.validateToken,
   userController.getUserProfile
 )
 
 router.put(
-  '/profile',
+  '/Profile',
   tokenValidation.validateToken,
   userController.updateUserProfile
 )
